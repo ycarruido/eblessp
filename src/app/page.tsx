@@ -41,11 +41,7 @@ const InstagramIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
 );
 
 const TikTokIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg
-    className={className}
-    fill="currentColor"
-    viewBox="0 0 24 24"
-  >
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
   </svg>
 );
@@ -77,22 +73,22 @@ const FAQ_ITEMS = [
   {
     question: "¿Puedo pedir un diseño con mi propio nombre, frase o versículo?",
     answer:
-      "Sí. Cada pieza se adapta a lo que deseas transmitir: nombres, coronas, flores, mensajes cristianos o ideas especiales para regalos y eventos.",
+      "Sí. Cada pieza nace de lo que quieres expresar: nombres, coronas, detalles florales, palabras de fe o ideas especiales para regalar.",
   },
   {
-    question: "¿Cómo coordinamos el pedido y los detalles del diseño?",
+    question: "¿Cómo nos ponemos en contacto si quiero consultar o pedir algo?",
     answer:
-      "Todo se coordina directamente por WhatsApp al (786) 969-0399. Allí revisamos tu idea, el artículo y la disponibilidad antes de sublimar.",
+      "Puedes escribirnos directo por WhatsApp o visitar nuestras redes sociales para ver más creaciones y conversar sobre tu idea con calma.",
   },
   {
-    question: "¿Hacen entregas o envíos en Miami?",
+    question: "¿Dónde realizan entregas o envíos?",
     answer:
-      "Sí, estamos en Miami, FL y coordinamos entrega o envío directamente contigo al confirmar tu pedido por WhatsApp.",
+      "Estamos en Miami, FL y coordinamos entrega local o envío directamente contigo al conversar por mensaje.",
   },
   {
-    question: "¿La sublimación se cae o se despinta al lavar?",
+    question: "¿Qué tal dura el diseño con el uso y las lavadas?",
     answer:
-      "No. La sublimación integra el diseño en las fibras o recubrimiento adecuado para ofrecer colores nítidos y duraderos con un cuidado normal.",
+      "Trabajamos con sublimación pensada para conservar colores vivos, nitidez y buen acabado con un cuidado diario normal.",
   },
 ];
 
@@ -114,7 +110,9 @@ export default function Home() {
   } | null>(null);
 
   const getWhatsAppLink = (message: string) => {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
+    if (!cleanNumber) return "#personalizar";
+    return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
   };
 
   useEffect(() => {
@@ -157,11 +155,11 @@ export default function Home() {
       category: "Ropa & Fe",
       verseOrText: "Romanos 8:31",
       description:
-        "Franela 100% poliéster ligera y fresca con diseño frontal y dorsal lleno de promesas bíblicas.",
+        "Franela ligera y fresca con diseño lleno de propósito y palabras que acompañan tu día a día.",
       imagePath: "/proyectos/franela-fe.jpg",
       mockupBg: "from-[#FDF2F5] via-[#FFFDFB] to-[#F8E4EA]",
       mockupAccent: "text-[#D87A90]",
-      badge: "Más pedido",
+      badge: "Favorito de la comunidad",
     },
     {
       id: 2,
@@ -169,7 +167,7 @@ export default function Home() {
       category: "Tumblers",
       verseOrText: "Jeremías 29:11",
       description:
-        "Tumbler blanco acabado brillante con corona dorada, flores acuarela y versículo personalizado.",
+        "Tumbler blanco de acabado brillante con corona dorada, flores suaves y un versículo especial.",
       imagePath: "/proyectos/tumbler-daimis.jpg",
       mockupBg: "from-[#FCF6E8] via-[#FFFDFB] to-[#F9E7EC]",
       mockupAccent: "text-[#B38B2D]",
@@ -181,11 +179,11 @@ export default function Home() {
       category: "Gorras",
       verseOrText: "Hijo Amado • Elegido • Apartado",
       description:
-        "Gorras estilo mezclilla personalizadas con nombres en tipografía elegante y corona dorada.",
+        "Gorras estilo mezclilla con nombres y detalles dorados pensadas para regalar con significado.",
       imagePath: "/proyectos/gorras-denim.jpg",
       mockupBg: "from-[#EDF3F8] via-[#FFFDFB] to-[#E2ECF5]",
       mockupAccent: "text-[#4A6B8C]",
-      badge: "Regalo Ideal",
+      badge: "Idea para regalar",
     },
     {
       id: 4,
@@ -193,11 +191,11 @@ export default function Home() {
       category: "Tumblers",
       verseOrText: "Firme en Cristo",
       description:
-        "Diseño masculino sobrio y moderno en tonos oscuros y azul acero con mensaje cristiano.",
+        "Estilo sobrio y actual en tonos oscuros y azul acero con un mensaje claro de fe y firmeza.",
       imagePath: "/proyectos/tumbler-hombre-fe.jpg",
       mockupBg: "from-[#2D3138] via-[#1F2228] to-[#3A4454]",
       mockupAccent: "text-[#93C5FD]",
-      badge: "Colección Caballeros",
+      badge: "Estilo clásico",
     },
   ];
 
@@ -226,10 +224,10 @@ export default function Home() {
       id: 1,
       category: "Ropa",
       title: "Franelas con Mensajes de Fe",
-      subtitle: "100% Poliéster • Sublimación de alta definición",
+      subtitle: "Tela ligera • Sublimación nítida y duradera",
       description:
-        "Diseños que hablan de Dios, versículos bíblicos y frases inspiradoras. Tela ligera, fresca y resistente a lavadas.",
-      tag: "Más vendido",
+        "Prendas cómodas con versículos, frases inspiradoras y diseños hechos para compartir lo que crees.",
+      tag: "Más visto",
       icon: Shirt,
       accent: "bg-[#FBECEF] text-[#C8647B]",
       quote: "“Si Dios es por nosotros, ¿quién contra nosotros?” — Rom. 8:31",
@@ -240,8 +238,8 @@ export default function Home() {
       title: "Tumblers y Tazas Personalizadas",
       subtitle: "Nombres, flores, coronas y versículos",
       description:
-        "Acabado brillante y duradero para acompañarte cada mañana o sorprender a alguien especial con su nombre.",
-      tag: "Ideal para regalar",
+        "Detalles cotidianos que acompañan tus mañanas o se convierten en un regalo con nombre propio.",
+      tag: "Muy pedido",
       icon: Coffee,
       accent: "bg-[#FDF6E7] text-[#B38B2D]",
       quote: "“Porque yo sé los planes que tengo para ti...” — Jeremías 29:11",
@@ -252,8 +250,8 @@ export default function Home() {
       title: "Gorras Personalizadas",
       subtitle: "Estilo denim y clásicos con nombres",
       description:
-        "Personalizadas con nombres, detalles dorados y mensajes únicos para niños, jóvenes y adultos.",
-      tag: "Personalizable",
+        "Diseños con nombres, acentos dorados y mensajes especiales para chicos, jóvenes y adultos.",
+      tag: "Con estilo",
       icon: Crown,
       accent: "bg-[#EEF3F8] text-[#4A6B8C]",
       quote: "“Pequeños detalles, grandes historias”",
@@ -262,10 +260,10 @@ export default function Home() {
       id: 4,
       category: "Regalos",
       title: "Regalos y Recuerdos Especiales",
-      subtitle: "Eventos, iglesias, cumpleaños y detalles",
+      subtitle: "Fechas especiales, grupos, cumpleaños y detalles",
       description:
-        "Cuéntanos tu idea y creamos un detalle inolvidable adaptado a la ocasión que deseas celebrar.",
-      tag: "A medida",
+        "Ideas pensadas para celebrar momentos importantes con un detalle único y hecho con cariño.",
+      tag: "A tu medida",
       icon: Gift,
       accent: "bg-[#FBECEF] text-[#C8647B]",
       quote: "“Personalizamos ideas, creamos recuerdos”",
@@ -279,10 +277,13 @@ export default function Home() {
 
   const handleCustomOrder = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `¡Hola Erikabless! ✨ Me gustaría cotizar un pedido personalizado:\n• Producto: ${selectedProduct}\n• Enfoque: ${selectedOccasion}\n• Idea / Detalle: ${
-      customIdea || "Quiero recibir asesoría con el diseño"
+    const text = `¡Hola Erikabless! ✨ Estuve viendo su página y me gustaría consultar por una idea:\n• Artículo: ${selectedProduct}\n• Estilo / Ocasión: ${selectedOccasion}\n• Mi idea: ${
+      customIdea || "Me gustaría conocer opciones y recibir ideas"
     }`;
-    window.open(getWhatsAppLink(text), "_blank");
+    const link = getWhatsAppLink(text);
+    if (link.startsWith("https://")) {
+      window.open(link, "_blank");
+    }
   };
 
   const currentProject = showcaseProjects[activeSlide];
@@ -332,13 +333,13 @@ export default function Home() {
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A4446]">
+          <nav className="hidden md:flex items-center gap-7 text-sm sm:text-[15px] font-medium text-[#4A4446]">
             {[
-              { label: "Proyectos", id: "galeria" },
-              { label: "Productos", id: "productos" },
-              { label: "Calidad", id: "calidad" },
+              { label: "Inspiración", id: "galeria" },
+              { label: "Creaciones", id: "productos" },
+              { label: "Detalles", id: "calidad" },
               { label: "Dudas", id: "faq" },
-              { label: "Cotizar Idea", id: "personalizar" },
+              { label: "Explorar Idea", id: "personalizar" },
             ].map((link) => (
               <a
                 key={link.id}
@@ -354,14 +355,14 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <a
               href={getWhatsAppLink(
-                "¡Hola Erikabless! ✨ Vi su página web y me gustaría hacer un pedido personalizado."
+                "¡Hola Erikabless! ✨ Me encantó su página y quiero conocer más sobre sus creaciones."
               )}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-2 bg-[#1F1F1F] hover:bg-[#D87A90] text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-[#D87A90]/25 hover:-translate-y-0.5"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Hacer Pedido</span>
+              <span>Escríbenos</span>
             </a>
 
             <button
@@ -390,11 +391,11 @@ export default function Home() {
         {mobileMenuOpen && (
           <div className="md:hidden bg-white/95 backdrop-blur-md border-b border-[#E598A8]/20 px-6 py-5 space-y-4">
             {[
-              { label: "Proyectos Realizados", id: "galeria" },
-              { label: "Catálogo de Productos", id: "productos" },
-              { label: "Garantía de Calidad", id: "calidad" },
+              { label: "Galería de Inspiración", id: "galeria" },
+              { label: "Nuestras Creaciones", id: "productos" },
+              { label: "Calidad y Proceso", id: "calidad" },
               { label: "Preguntas Frecuentes", id: "faq" },
-              { label: "Cotizar mi Idea", id: "personalizar" },
+              { label: "Cuéntanos tu Idea", id: "personalizar" },
             ].map((link) => (
               <a
                 key={link.id}
@@ -406,13 +407,13 @@ export default function Home() {
               </a>
             ))}
             <a
-              href={getWhatsAppLink("¡Hola Erikabless! ✨ Quiero hacer un pedido.")}
+              href={getWhatsAppLink("¡Hola Erikabless! ✨ Quiero saludar y conocer más.")}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 bg-[#D87A90] text-white text-sm font-semibold py-3 rounded-full"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Pedir por WhatsApp</span>
+              <span>Escribir por WhatsApp</span>
             </a>
           </div>
         )}
@@ -425,57 +426,72 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-7 text-center lg:text-left space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#D4AF37]/40 shadow-xs text-xs font-medium text-[#6B5E62]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#D4AF37]/40 shadow-xs text-xs sm:text-sm font-medium text-[#6B5E62]">
               <MapPin className="w-3.5 h-3.5 text-[#D87A90]" />
-              <span>Miami, FL • Diseños que hablan de Dios</span>
+              <span>Miami, FL • Fe, cariño y creatividad en cada pieza</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1F1F1F] leading-[1.15]">
+            <h1
+              style={{ fontSize: "clamp(2.35rem, 5vw, 4.15rem)" }}
+              className="font-serif font-bold text-[#1F1F1F] leading-[1.12] tracking-[-0.02em]"
+            >
               Personalizamos ideas,{" "}
-              <span className="font-script font-normal text-5xl sm:text-6xl lg:text-7xl text-[#D87A90] block sm:inline">
+              <span
+                style={{ fontSize: "clamp(2.75rem, 5.8vw, 4.75rem)" }}
+                className="font-script font-normal text-[#D87A90] block sm:inline leading-[1.08]"
+              >
                 creamos recuerdos
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#5C5456] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Sublimación con amor, fe y creatividad en cada detalle. Creamos{" "}
+              Descubre{" "}
               <strong className="text-[#1F1F1F] font-semibold">
-                franelas, tumblers, tazas, gorras y regalos únicos
+                franelas, tumblers, tazas, gorras y detalles únicos
               </strong>{" "}
-              pensados para bendecir tu vida o sorprender a quienes más amas.
+              creados con amor para inspirar tu día, celebrar momentos especiales
+              y regalar con sentido.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <a
-                href={getWhatsAppLink(
-                  "¡Hola Erikabless! ✨ Quiero información para personalizar un producto."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#D87A90] hover:bg-[#c5667c] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-[#D87A90]/25 transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <MessageCircle className="w-5 h-5" />
-                <span>Pedir por WhatsApp</span>
-              </a>
-
-              <a
                 href="#galeria"
                 onClick={(e) => scrollToSection(e, "galeria")}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-white text-[#1F1F1F] border border-[#E598A8]/50 font-medium px-7 py-3.5 rounded-full transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D87A90] hover:bg-[#c5667c] text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-[#D87A90]/25 transition-all duration-300 hover:-translate-y-0.5"
               >
-                <span>Ver Trabajos Realizados</span>
-                <ArrowUpRight className="w-4 h-4 text-[#D87A90]" />
+                <span>Explorar Creaciones</span>
+                <ArrowUpRight className="w-4 h-4" />
               </a>
+
+              {INSTAGRAM_URL ? (
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-white text-[#1F1F1F] border border-[#E598A8]/50 font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+                >
+                  <InstagramIcon className="w-4 h-4 text-[#D87A90]" />
+                  <span>Seguir en Instagram</span>
+                </a>
+              ) : (
+                <a
+                  href="#personalizar"
+                  onClick={(e) => scrollToSection(e, "personalizar")}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-white text-[#1F1F1F] border border-[#E598A8]/50 font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+                >
+                  <span>Compartir una Idea</span>
+                </a>
+              )}
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-[#6B5E62]">
+            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-[#6B5E62]">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
-                Colores vibrantes que no despintan
+                Colores vivos que acompañan el día a día
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
-                Diseños 100% a tu gusto
+                Detalles pensados con cariño
               </span>
             </div>
           </Reveal>
@@ -510,14 +526,14 @@ export default function Home() {
 
                 <div className="my-5 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent" />
 
-                <p className="font-serif italic text-sm text-[#5C5456] leading-relaxed">
+                <p className="font-serif italic text-sm sm:text-base text-[#5C5456] leading-relaxed">
                   “Más que un detalle personalizado, es un mensaje de fe, amor y
                   esperanza hecho especialmente para ti.”
                 </p>
 
-                <div className="mt-6 pt-5 border-t border-[#F3E6E9] flex items-center justify-center gap-2 text-xs font-semibold text-[#1F1F1F]">
+                <div className="mt-6 pt-5 border-t border-[#F3E6E9] flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#1F1F1F]">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Escríbenos al DM</span>
+                  <span>Comunidad & creaciones en Miami, FL</span>
                 </div>
               </div>
             </div>
@@ -533,14 +549,17 @@ export default function Home() {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-2">
             <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#D87A90]">
-              Portafolio & Recuerdos
+              Galería & Recuerdos
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1F1F]">
-              Proyectos hechos con amor
+            <h2
+              style={{ fontSize: "clamp(1.85rem, 3.6vw, 2.75rem)" }}
+              className="font-serif font-bold text-[#1F1F1F] leading-[1.15] tracking-[-0.015em]"
+            >
+              Piezas que inspiran y cuentan historias
             </h2>
-            <p className="text-sm text-[#5C5456] max-w-xl">
-              Explora algunos de los detalles personalizados que hemos creado
-              para nuestros clientes en Miami.
+            <p className="text-base sm:text-lg text-[#5C5456] max-w-xl leading-relaxed">
+              Mira de cerca algunos de los diseños que más conectan con nuestra
+              comunidad y toca cualquier foto para ampliarla.
             </p>
           </div>
 
@@ -639,19 +658,22 @@ export default function Home() {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F1F1F] pt-2">
+                  <h3
+                    style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)" }}
+                    className="font-serif font-bold text-[#1F1F1F] pt-2 leading-[1.2]"
+                  >
                     {currentProject.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-[#5C5456] leading-relaxed">
+                  <p className="text-base sm:text-lg text-[#5C5456] leading-relaxed">
                     {currentProject.description}
                   </p>
 
                   <div className="p-4 rounded-2xl bg-[#FFFDFB] border border-[#E598A8]/25">
                     <p className="text-xs uppercase tracking-wider text-[#8C8285] font-semibold mb-1">
-                      Detalle destacado
+                      Mensaje o detalle
                     </p>
-                    <p className="font-serif italic text-sm text-[#1F1F1F]">
+                    <p className="font-serif italic text-base text-[#1F1F1F]">
                       {currentProject.verseOrText}
                     </p>
                   </div>
@@ -660,13 +682,13 @@ export default function Home() {
                 <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <a
                     href={getWhatsAppLink(
-                      `¡Hola Erikabless! ✨ Me encantó el proyecto "${currentProject.title}" de su portafolio. Quisiera pedir uno similar.`
+                      `¡Hola Erikabless! ✨ Me encantó "${currentProject.title}" en su galería. ¿Me cuentan un poco más?`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-[#D87A90] hover:bg-[#c5667c] text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-all shadow-md shadow-[#D87A90]/20"
+                    className="inline-flex items-center justify-center gap-2 bg-[#D87A90] hover:bg-[#c5667c] text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full transition-all shadow-md shadow-[#D87A90]/20"
                   >
-                    <span>Quiero uno así</span>
+                    <span>Consultar por este diseño</span>
                     <Heart className="w-4 h-4 fill-white" />
                   </a>
 
@@ -697,12 +719,15 @@ export default function Home() {
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#D87A90]">
             Nuestras Creaciones
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1F1F]">
-            Lleva tu fe y estilo en cada paso
+          <h2
+            style={{ fontSize: "clamp(1.85rem, 3.6vw, 2.75rem)" }}
+            className="font-serif font-bold text-[#1F1F1F] leading-[1.15] tracking-[-0.015em]"
+          >
+            Lleva un mensaje que te identifique
           </h2>
-          <p className="text-sm sm:text-base text-[#5C5456]">
-            Selecciona una categoría o pídenos cualquier diseño con tu nombre,
-            versículo favorito o temática especial.
+          <p className="text-base sm:text-lg text-[#5C5456] leading-relaxed">
+            Filtra por tipo de pieza y descubre cómo transformamos nombres,
+            versículos y detalles especiales en recuerdos duraderos.
           </p>
         </Reveal>
 
@@ -715,7 +740,7 @@ export default function Home() {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer ${
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${
                   selectedCategory === category
                     ? "bg-[#1F1F1F] text-white shadow-md scale-105"
                     : "bg-white text-[#5C5456] border border-[#E598A8]/30 hover:border-[#D87A90]"
@@ -740,7 +765,7 @@ export default function Home() {
                       >
                         <IconComponent className="w-6 h-6" />
                       </div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF5F7] text-[#D87A90] border border-[#E598A8]/30">
+                      <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF5F7] text-[#D87A90] border border-[#E598A8]/30">
                         {item.tag}
                       </span>
                     </div>
@@ -748,15 +773,15 @@ export default function Home() {
                     <h3 className="font-serif text-2xl font-bold text-[#1F1F1F] mb-1">
                       {item.title}
                     </h3>
-                    <p className="text-xs font-medium text-[#B38B2D] mb-3">
+                    <p className="text-xs sm:text-sm font-medium text-[#B38B2D] mb-3">
                       {item.subtitle}
                     </p>
-                    <p className="text-sm text-[#5C5456] leading-relaxed mb-5">
+                    <p className="text-base text-[#5C5456] leading-relaxed mb-5">
                       {item.description}
                     </p>
 
                     <div className="bg-[#FFFDFB] border-l-2 border-[#E598A8] pl-3.5 py-2 mb-6">
-                      <p className="font-serif italic text-xs text-[#6B5E62]">
+                      <p className="font-serif italic text-sm text-[#6B5E62]">
                         {item.quote}
                       </p>
                     </div>
@@ -764,13 +789,13 @@ export default function Home() {
 
                   <a
                     href={getWhatsAppLink(
-                      `¡Hola Erikabless! ✨ Me interesa personalizar: *${item.title}*. ¿Podrían darme información?`
+                      `¡Hola Erikabless! ✨ Me gustaría conocer más sobre *${item.title}*.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full bg-[#FFF5F7] group-hover:bg-[#D87A90] text-[#D87A90] group-hover:text-white font-semibold text-sm transition-colors duration-300"
+                    className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full bg-[#FFF5F7] group-hover:bg-[#D87A90] text-[#D87A90] group-hover:text-white font-semibold text-sm sm:text-base transition-colors duration-300"
                   >
-                    <span>Personalizar este producto</span>
+                    <span>Ver opciones de {item.category}</span>
                     <Heart className="w-4 h-4" />
                   </a>
                 </div>
@@ -786,13 +811,16 @@ export default function Home() {
         className="py-16 bg-white border-y border-[#E598A8]/20 px-4 sm:px-6"
       >
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center max-w-xl mx-auto mb-12">
-            <h2 className="font-serif text-3xl font-bold text-[#1F1F1F]">
-              Calidad y creatividad en cada detalle
+          <Reveal className="text-center max-w-2xl mx-auto mb-12">
+            <h2
+              style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+              className="font-serif font-bold text-[#1F1F1F] leading-[1.15]"
+            >
+              Cuidado real en cada detalle
             </h2>
-            <p className="text-sm text-[#5C5456] mt-2">
-              Trabajamos con materiales seleccionados para que cada recuerdo
-              conserve su belleza intacta.
+            <p className="text-base sm:text-lg text-[#5C5456] mt-2 leading-relaxed">
+              Cada pieza se elabora buscando equilibrio entre estética,
+              comodidad y buena presencia.
             </p>
           </Reveal>
 
@@ -800,23 +828,23 @@ export default function Home() {
             {[
               {
                 icon: Sparkles,
-                title: "Sublimación Premium",
-                desc: "Colores vibrantes y nítidos que no se despintan con el uso.",
+                title: "Sublimación Nítida",
+                desc: "Colores definidos que resaltan el diseño sin perder su encanto.",
               },
               {
                 icon: ShieldCheck,
-                title: "Alta Durabilidad",
-                desc: "Resiste lavadas diarias manteniendo su forma y acabado.",
+                title: "Hecho para Durar",
+                desc: "Acabado resistente pensado para acompañarte en el uso diario.",
               },
               {
                 icon: Feather,
-                title: "Tela Ligera y Fresca",
-                desc: "100% poliéster suave, cómodo y de secado rápido.",
+                title: "Comodidad Ligera",
+                desc: "Prendas frescas y agradables al tacto para cualquier jornada.",
               },
               {
                 icon: Heart,
-                title: "Para Toda Ocasión",
-                desc: "Ideal para iglesia, reuniones, paseos, cumpleaños y regalos.",
+                title: "Con Sentido Especial",
+                desc: "Ideal para regalar, compartir en grupo o llevar un mensaje de fe.",
               },
             ].map((feat, idx) => {
               const Icon = feat.icon;
@@ -829,7 +857,7 @@ export default function Home() {
                     <h3 className="font-serif font-bold text-lg text-[#1F1F1F]">
                       {feat.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#5C5456] leading-relaxed">
+                    <p className="text-sm text-[#5C5456] leading-relaxed">
                       {feat.desc}
                     </p>
                   </div>
@@ -843,18 +871,18 @@ export default function Home() {
               {[
                 {
                   step: "01",
-                  title: "Cuéntanos tu idea",
-                  desc: "Elige el artículo y dinos qué nombre, frase o versículo deseas.",
+                  title: "Explora y elige",
+                  desc: "Revisa nuestras piezas o inspírate con algún diseño de la galería.",
                 },
                 {
                   step: "02",
-                  title: "Afinamos los detalles",
-                  desc: "Conversamos directo por WhatsApp para que quede justo como lo imaginas.",
+                  title: "Conversemos tu idea",
+                  desc: "Cuéntanos qué nombre, frase o detalle tienes en mente.",
                 },
                 {
                   step: "03",
-                  title: "Creamos tu recuerdo",
-                  desc: "Sublimamos con cuidado y coordinamos entrega o envío en Miami.",
+                  title: "Recibe tu creación",
+                  desc: "Preparamos el detalle con dedicación y coordinamos la entrega.",
                 },
               ].map((item) => (
                 <div
@@ -864,10 +892,12 @@ export default function Home() {
                   <span className="font-serif text-2xl font-bold text-[#D4AF37]">
                     {item.step}
                   </span>
-                  <h3 className="font-serif font-bold text-base text-[#1F1F1F] mt-1">
+                  <h3 className="font-serif font-bold text-base sm:text-lg text-[#1F1F1F] mt-1">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#5C5456] mt-1">{item.desc}</p>
+                  <p className="text-sm text-[#5C5456] mt-1 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -881,8 +911,11 @@ export default function Home() {
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#D87A90]">
             Preguntas Frecuentes
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1F1F] mt-1">
-            Todo lo que necesitas saber
+          <h2
+            style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+            className="font-serif font-bold text-[#1F1F1F] mt-1 leading-[1.15]"
+          >
+            Dudas comunes, respuestas claras
           </h2>
         </Reveal>
 
@@ -899,7 +932,7 @@ export default function Home() {
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                   className="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#FFFDFB]"
                 >
-                  <span className="font-serif font-semibold text-base text-[#1F1F1F]">
+                  <span className="font-serif font-semibold text-base sm:text-lg text-[#1F1F1F]">
                     {faq.question}
                   </span>
                   <ChevronDown
@@ -909,7 +942,7 @@ export default function Home() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 text-sm text-[#5C5456] leading-relaxed border-t border-[#F8ECEF] pt-3">
+                  <div className="px-6 pb-5 text-sm sm:text-base text-[#5C5456] leading-relaxed border-t border-[#F8ECEF] pt-3">
                     {faq.answer}
                   </div>
                 )}
@@ -919,20 +952,26 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* Cotizador Rápido */}
-      <section id="personalizar" className="pb-20 pt-4 px-4 sm:px-6 max-w-4xl mx-auto w-full">
+      {/* Espacio de Ideas */}
+      <section
+        id="personalizar"
+        className="pb-20 pt-4 px-4 sm:px-6 max-w-4xl mx-auto w-full"
+      >
         <Reveal>
           <div className="rounded-[2.5rem] rose-gradient border-2 border-[#E598A8]/40 p-8 sm:p-12 shadow-xl shadow-[#E598A8]/10">
             <div className="text-center max-w-lg mx-auto mb-8">
-              <span className="font-script text-3xl text-[#D87A90] block">
-                ¡Haz la tuya hoy!
+              <span className="font-script text-3xl sm:text-4xl text-[#D87A90] block">
+                ¿Tienes una idea en mente?
               </span>
-              <h2 className="font-serif text-3xl font-bold text-[#1F1F1F] mt-1">
-                Personalizamos tus ideas
+              <h2
+                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.45rem)" }}
+                className="font-serif font-bold text-[#1F1F1F] mt-1 leading-[1.15]"
+              >
+                Construyamos algo bonito
               </h2>
-              <p className="text-sm text-[#5C5456] mt-2">
-                Cuéntanos qué artículo deseas y qué nombre, frase o versículo te
-                gustaría incluir. Te responderemos directo por WhatsApp.
+              <p className="text-base text-[#5C5456] mt-2 leading-relaxed">
+                Elige un artículo y el estilo que te gustaría explorar; armamos
+                el mensaje para que puedas conversarlo cuando quieras.
               </p>
             </div>
 
@@ -942,12 +981,12 @@ export default function Home() {
             >
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A4446] mb-2">
-                  1. Elige el artículo
+                  1. Tipo de pieza
                 </label>
                 <select
                   value={selectedProduct}
                   onChange={(e) => setSelectedProduct(e.target.value)}
-                  className="w-full rounded-2xl bg-white border border-[#E598A8]/50 px-4 py-3.5 text-sm text-[#1F1F1F] focus:outline-none focus:border-[#D87A90] transition-colors"
+                  className="w-full rounded-2xl bg-white border border-[#E598A8]/50 px-4 py-3.5 text-sm sm:text-base text-[#1F1F1F] focus:outline-none focus:border-[#D87A90] transition-colors"
                 >
                   <option value="Franela Sublimada">
                     Franela / Camiseta Personalizada
@@ -958,14 +997,14 @@ export default function Home() {
                   <option value="Taza Personalizada">Taza Personalizada</option>
                   <option value="Gorra Personalizada">Gorra Personalizada</option>
                   <option value="Regalo / Otro artículo">
-                    Regalo Especial / Otro
+                    Detalle Especial / Otro
                   </option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A4446] mb-2">
-                  2. Tipo de diseño u ocasión
+                  2. Inspiración o temática
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {OCCASION_TAGS.map((tag) => (
@@ -973,7 +1012,7 @@ export default function Home() {
                       key={tag}
                       type="button"
                       onClick={() => setSelectedOccasion(tag)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                         selectedOccasion === tag
                           ? "bg-[#D87A90] text-white shadow-xs"
                           : "bg-white text-[#5C5456] border border-[#E598A8]/40 hover:border-[#D87A90]"
@@ -987,14 +1026,14 @@ export default function Home() {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A4446] mb-2">
-                  3. Tu idea, nombre o versículo
+                  3. Nombre, frase, versículo o inspiración
                 </label>
                 <textarea
                   rows={3}
                   value={customIdea}
                   onChange={(e) => setCustomIdea(e.target.value)}
-                  placeholder="Ej: Quiero un tumbler blanco con flores rosadas, corona dorada y el nombre María..."
-                  className="w-full rounded-2xl bg-white border border-[#E598A8]/50 px-4 py-3.5 text-sm text-[#1F1F1F] placeholder:text-[#9A8F92] focus:outline-none focus:border-[#D87A90] transition-colors"
+                  placeholder="Ej: Un tumbler blanco con flores suaves, detalles dorados y el nombre Sofía..."
+                  className="w-full rounded-2xl bg-white border border-[#E598A8]/50 px-4 py-3.5 text-sm sm:text-base text-[#1F1F1F] placeholder:text-[#9A8F92] focus:outline-none focus:border-[#D87A90] transition-colors"
                 />
               </div>
 
@@ -1003,7 +1042,7 @@ export default function Home() {
                 className="w-full py-4 px-6 rounded-full bg-[#1F1F1F] hover:bg-[#D87A90] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>Enviar idea a WhatsApp</span>
+                <span>Compartir idea por WhatsApp</span>
               </button>
             </form>
           </div>
@@ -1017,61 +1056,70 @@ export default function Home() {
             <span className="font-script text-3xl text-[#E598A8]">
               Erikabless Perzonalizate
             </span>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs sm:text-sm text-gray-400 mt-1">
               Personalizamos ideas, creamos recuerdos • Miami, FL
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
-            {/* <a
-              href={getWhatsAppLink("¡Hola Erikabless! ✨")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#E598A8] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>786-969-0399</span>
-            </a> */}
+            {WHATSAPP_NUMBER && (
+              <a
+                href={getWhatsAppLink("¡Hola Erikabless! ✨")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#E598A8] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+            )}
 
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#E598A8] transition-colors"
-            >
-              <InstagramIcon className="w-4 h-4" />
-              <span>@erikablesspersonalizate7</span>
-            </a>
+            {INSTAGRAM_URL && (
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#E598A8] transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                <span>Instagram</span>
+              </a>
+            )}
 
-            <a
-              href={TIKTOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#E598A8] transition-colors"
-            >
-              <TikTokIcon className="w-4 h-4" />
-              <span>@erikayustiz</span>
-            </a>
+            {TIKTOK_URL && (
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#E598A8] transition-colors"
+              >
+                <TikTokIcon className="w-4 h-4" />
+                <span>TikTok</span>
+              </a>
+            )}
           </div>
         </div>
 
         <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/10 text-center text-xs text-gray-500">
-          © {new Date().getFullYear()} Erikabless Perzonalizate. Todos los derechos reservados.
+          © {new Date().getFullYear()} Erikabless Perzonalizate. Todos los
+          derechos reservados.
         </div>
       </footer>
 
       {/* Botón flotante de WhatsApp */}
-      <a
-        href={getWhatsAppLink(
-          "¡Hola Erikabless! ✨ Quisiera consultar por un pedido personalizado."
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Contactar por WhatsApp"
-        className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#D87A90] hover:bg-[#c5667c] text-white shadow-xl shadow-[#D87A90]/35 flex items-center justify-center transition-all duration-300 hover:scale-110"
-      >
-        <MessageCircle className="w-6 h-6" />
-      </a>
+      {WHATSAPP_NUMBER && (
+        <a
+          href={getWhatsAppLink(
+            "¡Hola Erikabless! ✨ Estuve viendo su página y me gustaría conversar."
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contactar por WhatsApp"
+          className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#D87A90] hover:bg-[#c5667c] text-white shadow-xl shadow-[#D87A90]/35 flex items-center justify-center transition-all duration-300 hover:scale-110"
+        >
+          <MessageCircle className="w-6 h-6" />
+        </a>
+      )}
 
       {/* Modal Lightbox al ampliar imagen del carrusel */}
       {zoomedImage && (
@@ -1096,7 +1144,7 @@ export default function Home() {
               alt={zoomedImage.alt}
               className="w-full max-h-[75vh] object-contain rounded-2xl mx-auto"
             />
-            <p className="text-center font-serif font-semibold text-sm text-[#1F1F1F] mt-3">
+            <p className="text-center font-serif font-semibold text-sm sm:text-base text-[#1F1F1F] mt-3">
               {zoomedImage.alt}
             </p>
           </div>
