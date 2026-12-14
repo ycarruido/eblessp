@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Heart,
   Sparkles,
@@ -109,6 +109,11 @@ export default function Home() {
     alt: string;
   } | null>(null);
 
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
+
   const getWhatsAppLink = (message: string) => {
     const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
     if (!cleanNumber) return "#personalizar";
@@ -128,6 +133,87 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!zoomedImage) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const originalOverflow = document.body.style.overflow;
+    const originalPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const focusTimer = window.setTimeout(() => {
+      lightboxCloseRef.current?.focus();
+    }, 0);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setZoomedImage(null);
+        return;
+      }
+
+      if (event.key === "Tab" && lightboxRef.current) {
+        const focusable = lightboxRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const firstElement = focusable[0];
+        const lastElement = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+      document.body.style.paddingRight = originalPaddingRight;
+      previouslyFocused?.focus();
+    };
+  }, [zoomedImage]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const menuButton = menuButtonRef.current;
+
+    const focusTimer = window.setTimeout(() => {
+      mobileMenuRef.current
+        ?.querySelector<HTMLElement>("a[href], button")
+        ?.focus();
+    }, 0);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", handleKeyDown);
+      menuButton?.focus();
+    };
+  }, [mobileMenuOpen]);
 
   const scrollToSection = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -366,9 +452,12 @@ export default function Home() {
             </a>
 
             <button
+              ref={menuButtonRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-xl text-[#1F1F1F] hover:bg-[#FFF5F7] transition-colors"
-              aria-label="Abrir menú"
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -389,7 +478,13 @@ export default function Home() {
 
         {/* Menú desplegable móvil */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white/95 backdrop-blur-md border-b border-[#E598A8]/20 px-6 py-5 space-y-4">
+          <div
+            ref={mobileMenuRef}
+            id="mobile-menu"
+            role="navigation"
+            aria-label="Menú de navegación móvil"
+            className="md:hidden bg-white/95 backdrop-blur-md border-b border-[#E598A8]/20 px-6 py-5 space-y-4"
+          >
             {[
               { label: "Galería de Inspiración", id: "galeria" },
               { label: "Nuestras Creaciones", id: "productos" },
@@ -929,7 +1024,10 @@ export default function Home() {
               >
                 <button
                   type="button"
+                  id={`faq-button-${idx}`}
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${idx}`}
                   className="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#FFFDFB]"
                 >
                   <span className="font-serif font-semibold text-base sm:text-lg text-[#1F1F1F]">
@@ -942,7 +1040,12 @@ export default function Home() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 text-sm sm:text-base text-[#5C5456] leading-relaxed border-t border-[#F8ECEF] pt-3">
+                  <div
+                    id={`faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-button-${idx}`}
+                    className="px-6 pb-5 text-sm sm:text-base text-[#5C5456] leading-relaxed border-t border-[#F8ECEF] pt-3"
+                  >
                     {faq.answer}
                   </div>
                 )}
@@ -1128,10 +1231,15 @@ export default function Home() {
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div
+            ref={lightboxRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Imagen ampliada: ${zoomedImage.alt}`}
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-2xl w-full bg-white rounded-3xl p-3 sm:p-4 shadow-2xl"
           >
             <button
+              ref={lightboxCloseRef}
               type="button"
               onClick={() => setZoomedImage(null)}
               aria-label="Cerrar imagen ampliada"
